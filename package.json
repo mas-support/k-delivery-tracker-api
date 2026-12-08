@@ -1,0 +1,44 @@
+{
+  "name": "k-express-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "K Delivery Tracker API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:rebuild:test": "cross-env NODE_ENV=test node tests/fixtures/rebuild.js",
+    "db:migrate": "knex migrate:latest",
+    "db:migrate:test": "cross-env NODE_ENV=test knex migrate:latest",
+    "bootstrap:admin": "node scripts/bootstrap-admin.js",
+    "test": "cross-env NODE_ENV=test node node_modules/jest/bin/jest.js --runInBand",
+    "db:restore": "cross-env NODE_ENV=test node scripts/db-restore.js",
+    "load:test": "cross-env NODE_ENV=test node scripts/load-test.js"
+  },
+  "dependencies": {
+    "archiver": "7.0.1",
+    "bcrypt": "6.0.0",
+    "dotenv": "18.0.9",
+    "exceljs": "4.4.0",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.1",
+    "heic-convert": "2.1.0",
+    "helmet": "8.3.0",
+    "joi": "18.3.2",
+    "jsonwebtoken": "9.0.3",
+    "knex": "3.3.0",
+    "multer": "2.5.0",
+    "mysql2": "3.24.6",
+    "node-cron": "4.6.0",
+    "nodemailer": "10.3.1",
+    "pdf-lib": "1.17.1",
+    "sharp": "0.35.5",
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "autocannon": "8.0.0",
+    "cross-env": "10.1.0",
+    "jest": "30.5.2",
+    "supertest": "7.3.1"
+  }
+}
